@@ -1,0 +1,11 @@
+{
+  "name": "LUXEN",
+  "description": "A curated black and gold visual social network for architecture, haute horlogerie, atelier design, and editorial photography.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

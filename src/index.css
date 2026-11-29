@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-navy-deep: #050816;
+  --color-navy-surface: #0b1126;
+  --color-navy-elevated: #121b3a;
+  --color-electric: #38bdf8;
+  --color-cobalt: #2563eb;
+  --color-violet: #a855f7;
+  --color-indigo-accent: #6366f1;
+  --color-pearl: #f1f5ff;
+  --color-muted: #8b9bb8;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #050816;
+    color: #f1f5ff;
+    color-scheme: dark;
+  }
+
+  body {
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 20% -10%, rgba(56, 189, 248, 0.12), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 90% 15%, rgba(168, 85, 247, 0.12), transparent 55%),
+      radial-gradient(ellipse 60% 50% at 50% 100%, rgba(37, 99, 235, 0.09), transparent 60%);
+    background-attachment: fixed;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.luxen-glass {
+  background: rgba(11, 17, 38, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(125, 211, 252, 0.14);
+}
+
+.luxen-glass-elevated {
+  background: rgba(15, 23, 52, 0.84);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(168, 85, 247, 0.22);
+}
+
+@keyframes luxen-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.luxen-page-enter {
+  animation: luxen-fade-up 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes luxen-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.luxen-skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: #0e1630;
+}
+
+.luxen-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.14) 45%,
+    rgba(168, 85, 247, 0.14) 65%,
+    transparent 100%
+  );
+  animation: luxen-shimmer 1.45s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .luxen-skeleton::after,
+  .luxen-page-enter {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.luxen-filter-original {
+  filter: none;
+}
+
+.luxen-filter-leica-noir {
+  filter: grayscale(100%) contrast(1.3) brightness(0.95);
+}
+
+.luxen-filter-silver-gelatin {
+  filter: grayscale(100%) contrast(1.08) brightness(1.06) sepia(0.1);
+}
+
+.luxen-filter-kodak-gold {
+  filter: sepia(0.3) saturate(1.22) contrast(1.08) brightness(0.98);
+}
+
+.luxen-filter-portra-dusk {
+  filter: sepia(0.16) saturate(0.86) contrast(0.96) brightness(1.04);
+}
+
+.luxen-filter-cinestill-amber {
+  filter: sepia(0.24) saturate(1.15) contrast(1.22) brightness(0.91);
+}
+
+.luxen-vignette {
+  background: radial-gradient(
+    circle at center,
+    transparent 52%,
+    rgba(5, 8, 22, 0.5) 100%
+  );
+}
